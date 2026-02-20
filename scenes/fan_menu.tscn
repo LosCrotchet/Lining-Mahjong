@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://bldt7jl8x4hqx"]
+
+[ext_resource type="Theme" uid="uid://bag7im4f6iu18" path="res://bases/UI/DefaultTheme.tres" id="1_x1stq"]
+
+[node name="FanMenu" type="Control" unique_id=573183706]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="VBoxContainer" parent="." unique_id=481538021]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 1088.0
+offset_bottom = 480.0
+
+[node name="Panel" type="Panel" parent="PanelContainer" unique_id=1776816291]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+
+[node name="FanName" type="Label" parent="PanelContainer/Panel" unique_id=459090541]
+layout_mode = 0
+offset_left = 160.0
+offset_right = 352.0
+offset_bottom = 64.0
+theme = ExtResource("1_x1stq")
+theme_override_font_sizes/font_size = 26
+text = "九莲宝灯"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FanPoint" type="Label" parent="PanelContainer/Panel" unique_id=1305160464]
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 64.0
+theme = ExtResource("1_x1stq")
+theme_override_font_sizes/font_size = 26
+text = "88 番"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Base" type="TileMapLayer" parent="PanelContainer/Panel" unique_id=622494756]
+position = Vector2(352, 6)
+tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 3, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0)
+
+[node name="Content" type="TileMapLayer" parent="PanelContainer/Panel" unique_id=763555955]
+position = Vector2(352, 6)

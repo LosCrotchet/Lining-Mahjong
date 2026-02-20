@@ -1,0 +1,110 @@
+[gd_scene format=4 uid="uid://wy6f800qfulr"]
+
+[ext_resource type="TileSet" uid="uid://bum1c0dq6ywl7" path="res://bases/mahjong/Mahjong_tile.tres" id="1_mxnoh"]
+[ext_resource type="Script" uid="uid://qryufnwk7ut0" path="res://scenes/judger.gd" id="1_r660k"]
+[ext_resource type="Theme" uid="uid://bag7im4f6iu18" path="res://bases/UI/DefaultTheme.tres" id="2_ejfu0"]
+
+[node name="Judger" type="Node2D" unique_id=720367296]
+script = ExtResource("1_r660k")
+
+[node name="GameInfoPanel" type="Panel" parent="." unique_id=2144200380]
+offset_left = 928.0
+offset_top = 96.0
+offset_right = 1440.0
+offset_bottom = 864.0
+
+[node name="Label" type="Label" parent="GameInfoPanel" unique_id=846878377]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 480.0
+offset_bottom = 736.0
+theme = ExtResource("2_ejfu0")
+theme_override_font_sizes/font_size = 22
+text = "这里显示一些调试信息"
+autowrap_mode = 1
+
+[node name="Title" type="Label" parent="GameInfoPanel" unique_id=703737394]
+layout_mode = 0
+offset_top = -32.0
+offset_right = 128.0
+theme_override_font_sizes/font_size = 22
+text = "  计算结果"
+
+[node name="Base" type="TileMapLayer" parent="GameInfoPanel" unique_id=1437816375]
+visible = false
+position = Vector2(32, 69)
+tile_map_data = PackedByteArray("AAAAAAAAAgABAAEAAAAAAAEAAgABAAEAAAAAAAIAAgABAAEAAAAAAAMAAgABAAEAAAAAAAQAAgABAAEAAAAAAAUAAgABAAEAAAAAAAYAAgABAAEAAAAAAAcAAgABAAEAAAAAAAgAAgABAAEAAAAAAAkAAgABAAEAAAAAAAoAAgABAAEAAAAAAAsAAgABAAEAAAAAAAwAAgABAAEAAAA=")
+tile_set = ExtResource("1_mxnoh")
+
+[node name="Content" type="TileMapLayer" parent="GameInfoPanel" unique_id=1994018738]
+visible = false
+position = Vector2(32, 69)
+tile_set = ExtResource("1_mxnoh")
+
+[node name="HandGrid" type="Panel" parent="." unique_id=1703530113]
+offset_left = 96.0
+offset_top = 192.0
+offset_right = 864.0
+offset_bottom = 288.0
+
+[node name="Title" type="Label" parent="HandGrid" unique_id=1146883517]
+layout_mode = 0
+offset_top = -32.0
+offset_right = 128.0
+theme_override_font_sizes/font_size = 22
+text = "  手牌"
+
+[node name="Base" type="TileMapLayer" parent="HandGrid" unique_id=1582586966]
+position = Vector2(22, 21)
+tile_map_data = PackedByteArray("AAAAAAAAAgABAAEAAAADAAAAAgABAAEAAAAEAAAAAgABAAEAAAAFAAAAAgABAAEAAAAGAAAAAgABAAEAAAAHAAAAAgABAAEAAAAIAAAAAgABAAEAAAAJAAAAAgABAAEAAAAKAAAAAgABAAEAAAABAAAAAgABAAEAAAACAAAAAgABAAEAAAALAAAAAgABAAEAAAAMAAAAAgABAAEAAAANAAAAAgABAAEAAAA=")
+tile_set = ExtResource("1_mxnoh")
+
+[node name="Content" type="TileMapLayer" parent="HandGrid" unique_id=683785642]
+position = Vector2(22, 21)
+tile_set = ExtResource("1_mxnoh")
+
+[node name="Grid" type="TileMapLayer" parent="HandGrid" unique_id=1958644231]
+position = Vector2(22, 21)
+tile_set = ExtResource("1_mxnoh")
+
+[node name="TileGrid" type="Panel" parent="." unique_id=545898973]
+offset_left = 96.0
+offset_top = 352.0
+offset_right = 608.0
+offset_bottom = 608.0
+
+[node name="Title" type="Label" parent="TileGrid" unique_id=1743593094]
+layout_mode = 0
+offset_top = -32.0
+offset_right = 128.0
+theme_override_font_sizes/font_size = 22
+text = "  键盘输入"
+
+[node name="Base" type="TileMapLayer" parent="TileGrid" unique_id=1837770600]
+position = Vector2(22, 21)
+tile_map_data = PackedByteArray("AAAAAAAAAgAAAAEAAAADAAAAAgAAAAEAAAAEAAAAAgAAAAEAAAAFAAAAAgAAAAEAAAAGAAAAAgAAAAEAAAAHAAAAAgAAAAEAAAAIAAAAAgAAAAEAAAABAAAAAgAAAAEAAAACAAAAAgAAAAEAAAAAAAEAAgAAAAEAAAABAAEAAgAAAAEAAAACAAEAAgAAAAEAAAADAAEAAgAAAAEAAAAEAAEAAgAAAAEAAAAFAAEAAgAAAAEAAAAGAAEAAgAAAAEAAAAHAAEAAgAAAAEAAAAIAAEAAgAAAAEAAAAAAAIAAgAAAAEAAAABAAIAAgAAAAEAAAACAAIAAgAAAAEAAAADAAIAAgAAAAEAAAAEAAIAAgAAAAEAAAAFAAIAAgAAAAEAAAAGAAIAAgAAAAEAAAAHAAIAAgAAAAEAAAAIAAIAAgAAAAEAAAAAAAMAAgAAAAEAAAABAAMAAgAAAAEAAAACAAMAAgAAAAEAAAADAAMAAgAAAAEAAAAEAAMAAgAAAAEAAAAFAAMAAgAAAAEAAAAGAAMAAgAAAAEAAAA=")
+tile_set = ExtResource("1_mxnoh")
+
+[node name="Content" type="TileMapLayer" parent="TileGrid" unique_id=1424496546]
+position = Vector2(22, 21)
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAAAAAAAAAEAAQAAAAEAAAAAAAIAAQAAAAIAAAAAAAMAAQAAAAMAAAABAAAAAQABAAAAAAABAAEAAQABAAEAAAABAAIAAQABAAIAAAABAAMAAQABAAMAAAACAAAAAQACAAAAAAACAAEAAQACAAEAAAACAAIAAQACAAIAAAACAAMAAQACAAMAAAADAAAAAQADAAAAAAADAAEAAQADAAEAAAADAAIAAQADAAIAAAADAAMAAQADAAMAAAAEAAAAAQAEAAAAAAAEAAEAAQAEAAEAAAAEAAIAAQAEAAIAAAAEAAMAAQAEAAMAAAAFAAAAAQAFAAAAAAAFAAEAAQAFAAEAAAAFAAIAAQAFAAIAAAAFAAMAAQAFAAMAAAAGAAAAAQAGAAAAAAAGAAEAAQAGAAEAAAAGAAIAAQAGAAIAAAAGAAMAAQAGAAMAAAAHAAAAAQAHAAAAAAAHAAEAAQAHAAEAAAAHAAIAAQAHAAIAAAAHAAMAAQAHAAMAAAAIAAAAAQAIAAAAAAAIAAEAAQAIAAEAAAAIAAIAAQAIAAIAAAAIAAMAAQAIAAMAAAA=")
+tile_set = ExtResource("1_mxnoh")
+
+[node name="Grid" type="TileMapLayer" parent="TileGrid" unique_id=1243205564]
+position = Vector2(22, 21)
+tile_set = ExtResource("1_mxnoh")
+
+[node name="TitleLabel" type="Label" parent="." unique_id=1771643922]
+offset_left = 96.0
+offset_top = 64.0
+offset_right = 366.0
+offset_bottom = 106.0
+theme_override_font_sizes/font_size = 30
+text = "番种计算器（测试）"
+
+[node name="Timer" type="Timer" parent="." unique_id=1512017964]
+wait_time = 0.2
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

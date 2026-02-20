@@ -1,0 +1,522 @@
+[gd_scene format=4 uid="uid://y4dlh8bbmhbq"]
+
+[ext_resource type="Script" uid="uid://58x1hi6wrghj" path="res://scenes/main.gd" id="1_jyhfs"]
+[ext_resource type="TileSet" uid="uid://bum1c0dq6ywl7" path="res://bases/mahjong/Mahjong_tile.tres" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://cdirdoy2vg4lb" path="res://scenes/game_grid.gd" id="2_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://d2c4xnds0mcdb" path="res://bases/mahjong/border.png" id="2_sugp2"]
+[ext_resource type="Texture2D" uid="uid://br58fu7rus3im" path="res://bases/mahjong/Mahjong.png" id="3_jyhfs"]
+[ext_resource type="Script" uid="uid://cdsnwvq0ltcsg" path="res://scenes/next_panel.gd" id="3_tefeu"]
+[ext_resource type="Theme" uid="uid://cynmvh27fjlcg" path="res://bases/UI/TitleLabelTheme.tres" id="5_0ld40"]
+[ext_resource type="Theme" uid="uid://bag7im4f6iu18" path="res://bases/UI/DefaultTheme.tres" id="5_tbgi4"]
+[ext_resource type="Script" uid="uid://bh0us1xcvqpni" path="res://scenes/score_detail_panel.gd" id="7_tipki"]
+[ext_resource type="FontFile" uid="uid://c36od0f8e0ra4" path="res://assets/AlibabaPuHuiTi-3-105-Heavy.otf" id="8_yc10j"]
+[ext_resource type="AudioStream" uid="uid://dhxr5wja7ti5p" path="res://sounds/MahjongSound_03.ogg" id="9_ya4ey"]
+[ext_resource type="AudioStream" uid="uid://5mlvg47pejcm" path="res://sounds/MahjongSound_02.ogg" id="10_eb6dy"]
+[ext_resource type="AudioStream" uid="uid://drwxqm6vh2fvc" path="res://sounds/MahjongSound_01.ogg" id="11_trceg"]
+[ext_resource type="AudioStream" uid="uid://baulg7ksthiq2" path="res://sounds/bell.ogg" id="12_eb6dy"]
+[ext_resource type="Theme" uid="uid://c4soghanrvhj3" path="res://bases/UI/ButtonDefaultTheme.tres" id="12_jscy8"]
+[ext_resource type="AudioStream" uid="uid://kra4agobs7j7" path="res://sounds/bubble.ogg" id="13_trceg"]
+[ext_resource type="AudioStream" uid="uid://c7s4cncptvxbg" path="res://sounds/metal_01.ogg" id="14_muem4"]
+[ext_resource type="AudioStream" uid="uid://dy31vulxro0gx" path="res://sounds/metal_02.ogg" id="15_dp3eg"]
+[ext_resource type="AudioStream" uid="uid://mgusiinxws8r" path="res://sounds/metal_03.ogg" id="16_0ld40"]
+[ext_resource type="AudioStream" uid="uid://dx0y7pue0qrkh" path="res://sounds/metal_04.ogg" id="17_gqmmt"]
+[ext_resource type="AudioStream" uid="uid://22ud1gwuoetm" path="res://sounds/Mahjong_shuffle.ogg" id="18_dp3eg"]
+[ext_resource type="AudioStream" uid="uid://bx5cbxqfn0cbn" path="res://sounds/bell_2.ogg" id="22_jscy8"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_85g3d"]
+random_pitch = 1.1892071
+random_volume_offset_db = 3.0
+streams_count = 3
+stream_0/stream = ExtResource("9_ya4ey")
+stream_1/stream = ExtResource("10_eb6dy")
+stream_2/stream = ExtResource("11_trceg")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_yc10j"]
+random_pitch = 1.122462
+streams_count = 4
+stream_0/stream = ExtResource("14_muem4")
+stream_1/stream = ExtResource("15_dp3eg")
+stream_2/stream = ExtResource("16_0ld40")
+stream_3/stream = ExtResource("17_gqmmt")
+
+[node name="Main" type="Node2D" unique_id=468967412]
+script = ExtResource("1_jyhfs")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=691142476]
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.34901962, 0.34901962, 0.34901962, 1)
+
+[node name="GameGrid" type="Panel" parent="." unique_id=660372191]
+offset_left = 416.0
+offset_top = 64.0
+offset_right = 1184.0
+offset_bottom = 832.0
+script = ExtResource("2_o6xl0")
+metadata/_edit_group_ = true
+
+[node name="Base" type="TileMapLayer" parent="GameGrid" unique_id=1554706953]
+position = Vector2(32, 32)
+tile_map_data = PackedByteArray("AAD//wAAAgAAAAEAAFD//wEAAgABAAEAAFD//wIAAgACAAEAAFD//wMAAgADAAEAAFD//wQAAgAEAAEAAFD//wUAAgAFAAEAAFD//wYAAgAGAAEAAFD//wcAAgAHAAEAAFD//wgAAgAIAAEAAFD//wkAAgAJAAEAAFD//woAAgAKAAEAAFD//wsAAgALAAEAAFD//wwAAgAMAAEAAFD//w0AAgANAAEAAFAAAP//AgAAAAIAAAABAP//AgABAAIAAAACAP//AgACAAIAAAADAP//AgADAAIAAAAEAP//AgAEAAIAAAAFAP//AgAFAAIAAAAGAP//AgAGAAIAAAAHAP//AgAHAAIAAAAIAP//AgAIAAIAAAAJAP//AgAJAAIAAAAKAP//AgAKAAIAAAALAP//AgALAAIAAAAMAP//AgAMAAIAAAANAP//AgANAAIAAAAAAAAAAgABAAAAAAAAAAEAAgABAAAAAAAAAAIAAgABAAAAAAAAAAMAAgABAAAAAAAAAAQAAgABAAAAAAAAAAUAAgABAAAAAAAAAAYAAgAAAAAAAAAAAAcAAgABAAAAAAAAAAgAAgABAAAAAAAAAAkAAgABAAAAAAABAAAAAgABAAAAAAABAAEAAgAAAAAAAAABAAIAAgAAAAAAAAABAAMAAgAAAAAAAAABAAQAAgAAAAAAAAABAAUAAgABAAAAAAABAAYAAgAAAAAAAAABAAcAAgABAAAAAAABAAgAAgAAAAAAAAABAAkAAgABAAAAAAACAAAAAgABAAAAAAACAAEAAgAAAAAAAAACAAIAAgAAAAAAAAACAAMAAgAAAAAAAAACAAQAAgAAAAAAAAACAAUAAgABAAAAAAACAAYAAgAAAAAAAAACAAcAAgABAAAAAAACAAgAAgAAAAAAAAACAAkAAgABAAAAAAADAAAAAgABAAAAAAADAAEAAgAAAAAAAAADAAIAAgAAAAAAAAADAAMAAgAAAAAAAAADAAQAAgAAAAAAAAADAAUAAgABAAAAAAADAAYAAgAAAAAAAAADAAcAAgABAAAAAAADAAgAAgAAAAAAAAADAAkAAgABAAAAAAAEAAAAAgABAAAAAAAEAAEAAgAAAAAAAAAEAAIAAgAAAAAAAAAEAAMAAgAAAAAAAAAEAAQAAgAAAAAAAAAEAAUAAgABAAAAAAAEAAYAAgAAAAAAAAAEAAcAAgABAAAAAAAEAAgAAgABAAAAAAAEAAkAAgABAAAAAAAFAAAAAgABAAAAAAAFAAEAAgAAAAAAAAAFAAIAAgAAAAAAAAAFAAMAAgAAAAAAAAAFAAQAAgAAAAAAAAAFAAUAAgABAAAAAAAFAAYAAgAAAAAAAAAFAAcAAgABAAAAAAAFAAgAAgADAAAAAAAFAAkAAgADAAAAAAAGAAAAAgABAAAAAAAGAAEAAgAAAAAAAAAGAAIAAgAAAAAAAAAGAAMAAgAAAAAAAAAGAAQAAgAAAAAAAAAGAAUAAgABAAAAAAAGAAYAAgAAAAAAAAAGAAcAAgABAAAAAAAGAAgAAgABAAAAAAAGAAkAAgABAAAAAAAHAAAAAgABAAAAAAAHAAEAAgAAAAAAAAAHAAIAAgAAAAAAAAAHAAMAAgAAAAAAAAAHAAQAAgAAAAAAAAAHAAUAAgABAAAAAAAHAAYAAgAAAAAAAAAHAAcAAgABAAAAAAAHAAgAAgAAAAAAAAAHAAkAAgAAAAAAAAAIAAAAAgABAAAAAAAIAAEAAgAAAAAAAAAIAAIAAgAAAAAAAAAIAAMAAgAAAAAAAAAIAAQAAgABAAAAAAAIAAUAAgABAAAAAAAIAAYAAgAAAAAAAAAIAAcAAgABAAAAAAAIAAgAAgABAAAAAAAIAAkAAgABAAAAAAAJAAAAAgABAAAAAAAJAAEAAgAAAAAAAAAJAAIAAgAAAAAAAAAJAAMAAgAAAAAAAAAJAAQAAgABAAAAAAAJAAUAAgABAAAAAAAJAAYAAgAAAAAAAAAJAAcAAgABAAAAAAAJAAgAAgACAAAAAAAJAAkAAgACAAAAAAAKAAAAAgABAAAAAAAKAAEAAgABAAAAAAAKAAIAAgABAAAAAAAKAAMAAgABAAAAAAAKAAQAAgABAAAAAAAKAAUAAgABAAAAAAAKAAYAAgAAAAAAAAAKAAcAAgABAAAAAAAKAAgAAgABAAAAAAAKAAkAAgABAAAAAAALAAAAAgAAAAAAAAALAAEAAgAAAAAAAAALAAIAAgAAAAAAAAALAAMAAgAAAAAAAAALAAQAAgAAAAAAAAALAAUAAgAAAAAAAAALAAYAAgABAAAAAAALAAcAAgAAAAAAAAALAAgAAgAAAAAAAAALAAkAAgAAAAAAAAAMAAAAAgABAAAAAAAMAAEAAgABAAAAAAAMAAIAAgABAAAAAAAMAAMAAgABAAAAAAAMAAQAAgABAAAAAAAMAAUAAgABAAAAAAAMAAYAAgAAAAAAAAAMAAcAAgABAAAAAAAMAAgAAgABAAAAAAAMAAkAAgABAAAAAAANAAAAAgABAAAAAAANAAEAAgABAAAAAAANAAIAAgABAAAAAAANAAMAAgABAAAAAAANAAQAAgABAAAAAAANAAUAAgABAAAAAAANAAYAAgAAAAAAAAANAAcAAgABAAAAAAANAAgAAgABAAAAAAANAAkAAgABAAAAAAAAAAoAAgABAAAAAAAAAAsAAgABAAAAAAAAAAwAAgABAAAAAAAAAA0AAgABAAAAAAABAAoAAgACAAAAAAABAAsAAgABAAAAAAABAAwAAgAAAAAAAAABAA0AAgABAAAAAAACAAoAAgACAAAAAAACAAsAAgABAAAAAAACAAwAAgAAAAAAAAACAA0AAgABAAAAAAADAAoAAgACAAAAAAADAAsAAgABAAAAAAADAAwAAgAAAAAAAAADAA0AAgABAAAAAAAEAAoAAgABAAAAAAAEAAsAAgABAAAAAAAEAAwAAgABAAAAAAAEAA0AAgABAAAAAAAFAAoAAgADAAAAAAAFAAsAAgABAAAAAAAFAAwAAgADAAAAAAAFAA0AAgABAAAAAAAGAAoAAgABAAAAAAAGAAsAAgABAAAAAAAGAAwAAgADAAAAAAAGAA0AAgABAAAAAAAHAAoAAgAAAAAAAAAHAAsAAgABAAAAAAAHAAwAAgABAAAAAAAHAA0AAgABAAAAAAAIAAoAAgABAAAAAAAIAAsAAgABAAAAAAAIAAwAAgACAAAAAAAIAA0AAgABAAAAAAAJAAoAAgACAAAAAAAJAAsAAgABAAAAAAAJAAwAAgABAAAAAAAJAA0AAgABAAAAAAAKAAoAAgABAAAAAAAKAAsAAgABAAAAAAAKAAwAAgABAAAAAAAKAA0AAgABAAAAAAALAAoAAgAAAAAAAAALAAsAAgAAAAAAAAALAAwAAgAAAAAAAAALAA0AAgAAAAAAAAAMAAoAAgABAAAAAAAMAAsAAgABAAAAAAAMAAwAAgABAAAAAAAMAA0AAgABAAAAAAANAAoAAgABAAAAAAANAAsAAgABAAAAAAANAAwAAgABAAAAAAANAA0AAgABAAAAAAA=")
+tile_set = ExtResource("1_o5qli")
+
+[node name="Content" type="TileMapLayer" parent="GameGrid" unique_id=842500673]
+position = Vector2(32, 32)
+tile_map_data = PackedByteArray("AAABAAEAAQAAAAAAAAABAAIAAQAAAAEAAAABAAMAAQAAAAIAAAABAAQAAQAAAAMAAAACAAEAAQABAAAAAAACAAIAAQABAAEAAAACAAMAAQABAAIAAAACAAQAAQABAAMAAAADAAEAAQACAAAAAAADAAIAAQACAAEAAAADAAMAAQACAAIAAAADAAQAAQACAAMAAAAEAAEAAQADAAAAAAAEAAIAAQADAAEAAAAEAAMAAQADAAIAAAAEAAQAAQADAAMAAAAFAAEAAQAEAAAAAAAFAAIAAQAEAAEAAAAFAAMAAQAEAAIAAAAFAAQAAQAEAAMAAAAGAAEAAQAFAAAAAAAGAAIAAQAFAAEAAAAGAAMAAQAFAAIAAAAGAAQAAQAFAAMAAAAHAAEAAQAGAAAAAAAHAAIAAQAGAAEAAAAHAAMAAQAGAAIAAAAHAAQAAQAGAAMAAAAIAAEAAQAHAAAAAAAIAAIAAQAHAAEAAAAIAAMAAQAHAAIAAAAIAAQAAQAHAAMAAAAJAAEAAQAIAAAAAAAJAAIAAQAIAAEAAAAJAAMAAQAIAAIAAAAJAAQAAQAIAAMAAAAAAAYAAQAAAAAAAAABAAYAAQAIAAAAAAACAAYAAQAAAAEAAAADAAYAAQAIAAEAAAAEAAYAAQAAAAIAAAAFAAYAAQAIAAIAAAAGAAYAAQAAAAMAAAAHAAYAAQABAAMAAAAIAAYAAQACAAMAAAAJAAYAAQADAAMAAAAKAAYAAQAEAAMAAAAMAAYAAQAGAAMAAAANAAYAAQAFAAMAAAALAAAAAQAAAAIAAAALAAEAAQAAAAIAAAALAAIAAQAAAAIAAAALAAMAAQABAAIAAAALAAQAAQACAAIAAAALAAUAAQADAAIAAAALAAcAAQAEAAIAAAALAAgAAQAFAAIAAAALAAkAAQAGAAIAAAALAAoAAQAHAAIAAAALAAsAAQAIAAIAAAALAAwAAQAIAAIAAAALAA0AAQAIAAIAAAABAAgAAQAEAAEAAAACAAgAAQAFAAEAAAADAAgAAQAGAAEAAAABAAoAAQACAAAAAAACAAoAAQACAAAAAAADAAoAAQACAAAAAAABAAwAAQAEAAMAAAACAAwAAQAEAAMAAAADAAwAAQAEAAMAAAAFAAgAAQAAAAAAAAAHAAgAAQABAAEAAAAJAAgAAQACAAIAAAAFAAkAAQADAAAAAAAHAAkAAQAEAAEAAAAJAAkAAQAFAAIAAAAFAAoAAQAGAAAAAAAHAAoAAQAHAAEAAAAJAAoAAQAIAAIAAAAFAAwAAQAFAAAAAAAGAAwAAQAFAAAAAAAIAAwAAQAFAAMAAAA=")
+tile_set = ExtResource("1_o5qli")
+
+[node name="CursorBase" type="TileMapLayer" parent="GameGrid" unique_id=1679401798]
+position = Vector2(32, 32)
+tile_set = ExtResource("1_o5qli")
+
+[node name="CursorContent" type="TileMapLayer" parent="GameGrid" unique_id=673468425]
+position = Vector2(32, 32)
+tile_set = ExtResource("1_o5qli")
+
+[node name="Cursor" type="TileMapLayer" parent="GameGrid" unique_id=1081579140]
+position = Vector2(32, 32)
+tile_map_data = PackedByteArray("AAABAAYAAgAAAAMAAAACAAYAAgAAAAMAAAADAAYAAgAAAAMAAAAEAAYAAgAAAAMAAAAFAAYAAgAAAAMAAAAGAAYAAgAAAAMAAAAHAAYAAgAAAAMAAAAIAAYAAgAAAAMAAAAJAAYAAgAAAAMAAAAKAAYAAgAAAAMAAAAMAAYAAgAAAAMAAAALAAUAAgAAAAUAAAALAAQAAgAAAAUAAAALAAMAAgAAAAUAAAALAAIAAgAAAAUAAAALAAEAAgAAAAUAAAALAAAAAgAAAAUAAAALAAcAAgAAAAUAAAALAAgAAgAAAAUAAAALAAkAAgAAAAUAAAALAAoAAgAAAAUAAAALAAsAAgAAAAUAAAALAAwAAgAAAAUAAAALAA0AAgAAAAUAAAAAAAYAAgAAAAMAAAANAAYAAgAAAAMAAAALAAYAAgAAAAUAAAABAAoAAgABAAIAAAADAAoAAgADAAIAAAACAAoAAgAFAAIAAAA=")
+tile_set = ExtResource("1_o5qli")
+
+[node name="GameEndPanel" type="Panel" parent="." unique_id=1044134795]
+offset_left = 416.0
+offset_top = 320.0
+offset_right = 1184.0
+offset_bottom = 576.0
+metadata/_edit_group_ = true
+
+[node name="Restart" type="Button" parent="GameEndPanel" unique_id=1529084858]
+layout_mode = 0
+offset_left = 256.0
+offset_top = 176.0
+offset_right = 512.0
+offset_bottom = 240.0
+theme_override_font_sizes/font_size = 24
+text = "重新开始"
+
+[node name="Title" type="Label" parent="GameEndPanel" unique_id=293925378]
+layout_mode = 0
+offset_left = 288.0
+offset_right = 480.0
+offset_bottom = 74.0
+theme_override_font_sizes/font_size = 30
+text = "游戏结束"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="GameEndPanel" unique_id=1847141931]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 96.0
+offset_right = 544.0
+offset_bottom = 138.0
+theme_override_font_sizes/font_size = 22
+text = "得分：114514"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Description2" type="Label" parent="GameEndPanel" unique_id=1966891508]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 64.0
+offset_right = 544.0
+offset_bottom = 106.0
+theme_override_font_sizes/font_size = 22
+text = "最远到达：东风南（第2盘）"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Description3" type="Label" parent="GameEndPanel" unique_id=521126754]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 128.0
+offset_right = 544.0
+offset_bottom = 170.0
+theme_override_font_sizes/font_size = 22
+text = "最高和牌：114514 番"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NextPanel" type="Panel" parent="." unique_id=1732059084]
+offset_left = 160.0
+offset_top = 64.0
+offset_right = 384.0
+offset_bottom = 288.0
+script = ExtResource("3_tefeu")
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="NextPanel" unique_id=2044098342]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 224.0
+offset_bottom = 37.0
+theme = ExtResource("5_0ld40")
+text = "接下来"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Base" type="TileMapLayer" parent="NextPanel" unique_id=1705293498]
+position = Vector2(34, 40)
+tile_map_data = PackedByteArray("AAABAAAAAgAAAAAAAAABAAEAAgAAAAAAAAA=")
+tile_set = ExtResource("1_o5qli")
+
+[node name="Content" type="TileMapLayer" parent="NextPanel" unique_id=722398821]
+position = Vector2(34, 40)
+tile_map_data = PackedByteArray("AAABAAAAAQAAAAMAAAABAAEAAQAAAAMAAAA=")
+tile_set = ExtResource("1_o5qli")
+
+[node name="PrevalentWindPanel" type="Panel" parent="." unique_id=1257325619]
+offset_left = 32.0
+offset_top = 288.0
+offset_right = 128.0
+offset_bottom = 416.0
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="PrevalentWindPanel" unique_id=579623118]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 96.0
+offset_bottom = 37.0
+theme = ExtResource("5_0ld40")
+text = "场风"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Base" type="Sprite2D" parent="PrevalentWindPanel" unique_id=1516565288]
+position = Vector2(48, 77)
+texture = ExtResource("2_sugp2")
+region_enabled = true
+region_rect = Rect2(0, 0, 52, 52)
+
+[node name="Content" type="Sprite2D" parent="PrevalentWindPanel" unique_id=847197526]
+position = Vector2(48, 77)
+texture = ExtResource("3_jyhfs")
+region_enabled = true
+region_rect = Rect2(0, 144, 48, 48)
+
+[node name="PrevalentGoalPanel" type="Panel" parent="." unique_id=2114158804]
+offset_left = 160.0
+offset_top = 448.0
+offset_right = 384.0
+offset_bottom = 544.0
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="PrevalentGoalPanel" unique_id=255305803]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 224.0
+offset_bottom = 37.0
+theme = ExtResource("5_0ld40")
+text = "本场目标"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="PrevalentGoalLabel" type="Label" parent="PrevalentGoalPanel" unique_id=1271571366]
+layout_mode = 0
+offset_top = 32.0
+offset_right = 224.0
+offset_bottom = 96.0
+theme_override_fonts/font = ExtResource("8_yc10j")
+theme_override_font_sizes/font_size = 22
+text = "总分 大于 10000"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="Base" type="Sprite2D" parent="PrevalentGoalPanel" unique_id=542801152]
+visible = false
+position = Vector2(135, 122)
+texture = ExtResource("2_sugp2")
+region_enabled = true
+region_rect = Rect2(0, 0, 52, 52)
+
+[node name="Content" type="Sprite2D" parent="PrevalentGoalPanel" unique_id=1565776698]
+visible = false
+position = Vector2(135, 122)
+texture = ExtResource("3_jyhfs")
+region_enabled = true
+region_rect = Rect2(48, 144, 48, 48)
+
+[node name="Label2" type="Label" parent="PrevalentGoalPanel" unique_id=334462216]
+visible = false
+layout_mode = 0
+offset_top = 105.0
+offset_right = 128.0
+offset_bottom = 137.0
+theme_override_font_sizes/font_size = 22
+text = "奖励："
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="SeatWindPanel" type="Panel" parent="." unique_id=327577977]
+offset_left = 32.0
+offset_top = 448.0
+offset_right = 128.0
+offset_bottom = 576.0
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="SeatWindPanel" unique_id=420075086]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 96.0
+offset_bottom = 37.0
+theme = ExtResource("5_0ld40")
+text = "自风"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Base" type="Sprite2D" parent="SeatWindPanel" unique_id=2127419183]
+position = Vector2(48, 77)
+texture = ExtResource("2_sugp2")
+region_enabled = true
+region_rect = Rect2(0, 0, 52, 52)
+
+[node name="Content" type="Sprite2D" parent="SeatWindPanel" unique_id=512968133]
+position = Vector2(48, 77)
+texture = ExtResource("3_jyhfs")
+region_enabled = true
+region_rect = Rect2(48, 144, 48, 48)
+
+[node name="SeatGoalPanel" type="Panel" parent="." unique_id=1247611949]
+offset_left = 160.0
+offset_top = 576.0
+offset_right = 384.0
+offset_bottom = 832.0
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="SeatGoalPanel" unique_id=367088108]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 224.0
+offset_bottom = 64.0
+theme = ExtResource("5_0ld40")
+text = "下一和牌目标"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="SeatGoalLabel" type="Label" parent="SeatGoalPanel" unique_id=188275955]
+layout_mode = 0
+offset_top = 64.0
+offset_right = 224.0
+offset_bottom = 128.0
+theme_override_font_sizes/font_size = 22
+text = "达成番种 清一色"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="SeatGoalLabel2" type="Label" parent="SeatGoalPanel" unique_id=847332518]
+layout_mode = 0
+offset_top = 128.0
+offset_right = 224.0
+offset_bottom = 192.0
+theme_override_font_sizes/font_size = 22
+text = "达成番种 清一色"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="SeatGoalLabel3" type="Label" parent="SeatGoalPanel" unique_id=571631049]
+layout_mode = 0
+offset_top = 192.0
+offset_right = 224.0
+offset_bottom = 256.0
+theme_override_font_sizes/font_size = 22
+text = "达成番种 清一色"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="RemainPanel" type="Panel" parent="." unique_id=619353898]
+offset_left = 32.0
+offset_top = 128.0
+offset_right = 128.0
+offset_bottom = 256.0
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="RemainPanel" unique_id=769343646]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 96.0
+offset_bottom = 37.0
+theme = ExtResource("5_0ld40")
+text = "牌山"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RemainLabel" type="Label" parent="RemainPanel" unique_id=183359835]
+layout_mode = 0
+offset_top = 32.0
+offset_right = 96.0
+offset_bottom = 128.0
+theme_override_font_sizes/font_size = 40
+text = "136"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScorePanel" type="Panel" parent="." unique_id=588342644]
+offset_left = 160.0
+offset_top = 320.0
+offset_right = 384.0
+offset_bottom = 416.0
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="ScorePanel" unique_id=1742813508]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 224.0
+offset_bottom = 37.0
+theme = ExtResource("5_0ld40")
+text = "总分"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="ScorePanel" unique_id=976910985]
+layout_mode = 0
+offset_top = 32.0
+offset_right = 224.0
+offset_bottom = 96.0
+theme_override_fonts/font = ExtResource("8_yc10j")
+theme_override_font_sizes/font_size = 26
+text = "1234,1234,1234"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreDetailPanel" type="Panel" parent="." unique_id=233807815]
+offset_left = 1216.0
+offset_top = 64.0
+offset_right = 1568.0
+offset_bottom = 608.0
+script = ExtResource("7_tipki")
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="ScoreDetailPanel" unique_id=1304860838]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 352.0
+offset_bottom = 64.0
+theme = ExtResource("5_0ld40")
+text = "最近和牌"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreDetailLabel" type="Label" parent="ScoreDetailPanel" unique_id=1160235544]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 64.0
+offset_right = 320.0
+offset_bottom = 512.0
+theme = ExtResource("5_tbgi4")
+theme_override_font_sizes/font_size = 26
+text = "88番  大三元
+64番  字一色
+64番  四暗刻
+8番  妙手回春
+4番  不求人
+2番  圈风刻
+2番  圈风刻
+2番  圈风刻×4
+行7  共计233番"
+vertical_alignment = 2
+
+[node name="UpdateTimer" type="Timer" parent="ScoreDetailPanel" unique_id=1546291379]
+
+[node name="Bubble" type="AudioStreamPlayer" parent="ScoreDetailPanel" unique_id=661106306]
+stream = ExtResource("13_trceg")
+
+[node name="ItemsPanel" type="Panel" parent="." unique_id=1515231101]
+offset_left = 1216.0
+offset_top = 640.0
+offset_right = 1568.0
+offset_bottom = 832.0
+metadata/_edit_group_ = true
+
+[node name="Title" type="Label" parent="ItemsPanel" unique_id=1143531934]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 352.0
+offset_bottom = 37.0
+theme_override_font_sizes/font_size = 22
+text = "道具"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="Label" type="Label" parent="ItemsPanel" unique_id=506973822]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 64.0
+offset_right = 320.0
+offset_bottom = 192.0
+theme = ExtResource("5_tbgi4")
+text = "
+这里本来有一些道具可以用，但是空间太小，放不下。"
+autowrap_mode = 1
+
+[node name="Exit" type="Button" parent="." unique_id=1183394275]
+offset_left = 32.0
+offset_top = 736.0
+offset_right = 128.0
+offset_bottom = 832.0
+theme = ExtResource("12_jscy8")
+text = "退出
+游戏"
+
+[node name="ExitTimer" type="Timer" parent="Exit" unique_id=231749265]
+wait_time = 3.0
+one_shot = true
+
+[node name="Menu" type="Button" parent="." unique_id=1059168981]
+offset_left = 32.0
+offset_top = 608.0
+offset_right = 128.0
+offset_bottom = 704.0
+theme = ExtResource("12_jscy8")
+text = "菜单"
+
+[node name="GameVersionLabel" type="Label" parent="." unique_id=1316029091]
+offset_left = 32.0
+offset_top = 832.0
+offset_right = 192.0
+offset_bottom = 893.0
+theme = ExtResource("5_tbgi4")
+theme_override_font_sizes/font_size = 16
+text = "版本：0.0.1
+游戏种子："
+vertical_alignment = 1
+
+[node name="GameRoundLabel" type="Label" parent="." unique_id=235277910]
+offset_top = 32.0
+offset_right = 160.0
+offset_bottom = 128.0
+theme_override_fonts/font = ExtResource("8_yc10j")
+theme_override_font_sizes/font_size = 26
+text = "第 1 盘"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioBus" type="Node" parent="." unique_id=1213087858]
+
+[node name="MahjongSound" type="AudioStreamPlayer" parent="AudioBus" unique_id=548211614]
+stream = SubResource("AudioStreamRandomizer_85g3d")
+
+[node name="Bell" type="AudioStreamPlayer" parent="AudioBus" unique_id=1727852696]
+stream = ExtResource("12_eb6dy")
+
+[node name="Metal" type="AudioStreamPlayer" parent="AudioBus" unique_id=1501675397]
+stream = SubResource("AudioStreamRandomizer_yc10j")
+
+[node name="MahjongShuffle" type="AudioStreamPlayer" parent="AudioBus" unique_id=1792607468]
+stream = ExtResource("18_dp3eg")
+
+[node name="Bell2" type="AudioStreamPlayer" parent="AudioBus" unique_id=1878826283]
+stream = ExtResource("22_jscy8")
+
+[connection signal="pressed" from="GameEndPanel/Restart" to="." method="restart"]
+[connection signal="timeout" from="ScoreDetailPanel/UpdateTimer" to="." method="shine_once"]
+[connection signal="timeout" from="ScoreDetailPanel/UpdateTimer" to="ScoreDetailPanel" method="update_one"]
+[connection signal="pressed" from="Exit" to="." method="exit"]
+[connection signal="timeout" from="Exit/ExitTimer" to="." method="_on_exit_timer_timeout"]

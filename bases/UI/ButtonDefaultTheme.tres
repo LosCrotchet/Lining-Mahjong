@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://c4soghanrvhj3"]
+
+[ext_resource type="FontFile" uid="uid://gcu7r2hb6dj6" path="res://assets/AlibabaPuHuiTi-3-85-Bold.otf" id="1_ropn5"]
+
+[resource]
+Button/font_sizes/font_size = 24
+Button/fonts/font = ExtResource("1_ropn5")

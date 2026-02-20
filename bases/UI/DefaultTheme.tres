@@ -1,0 +1,9 @@
+[gd_resource type="Theme" format=3 uid="uid://bag7im4f6iu18"]
+
+[ext_resource type="FontFile" uid="uid://r5eyvcf5ys1l" path="res://assets/AlibabaPuHuiTi-3-55-RegularL3.otf" id="1_5ynef"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5ynef"]
+
+[resource]
+Label/fonts/font = ExtResource("1_5ynef")
+Panel/styles/panel = SubResource("StyleBoxEmpty_5ynef")

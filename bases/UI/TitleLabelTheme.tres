@@ -1,0 +1,8 @@
+[gd_resource type="Theme" format=3 uid="uid://cynmvh27fjlcg"]
+
+[ext_resource type="FontFile" uid="uid://gcu7r2hb6dj6" path="res://assets/AlibabaPuHuiTi-3-85-Bold.otf" id="1_4rx7n"]
+
+[resource]
+default_font = ExtResource("1_4rx7n")
+Label/font_sizes/font_size = 22
+Label/fonts/font = ExtResource("1_4rx7n")
